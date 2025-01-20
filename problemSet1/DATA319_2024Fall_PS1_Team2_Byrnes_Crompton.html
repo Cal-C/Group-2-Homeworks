@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.550">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>data319_2024fall_ps1_team2_byrnes_crompton</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/libs/clipboard/clipboard.min.js"></script>
+<script src="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/libs/quarto-html/quarto.js"></script>
+<script src="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/libs/quarto-html/popper.min.js"></script>
+<script src="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/libs/quarto-html/anchor.min.js"></script>
+<link href="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<h2 class="anchored">
+DATA 319: Model-based and Data-based Methods for Data Analytics. Fall 2024
+</h2>
+<h3 class="anchored">
+Problem Set 1
+</h3>
+<h3 class="anchored">
+Group 2
+</h3>
+<h3 class="anchored">
+Type students’ names <i> Cal Crompton </i> here
+</h3>
+<section id="in-your-own-words-provide-a-definition-or-description-for-each-of-the-following-and-explain-how-they-differ-for-the-pairs-of-items" class="level4">
+<h4 class="anchored" data-anchor-id="in-your-own-words-provide-a-definition-or-description-for-each-of-the-following-and-explain-how-they-differ-for-the-pairs-of-items">1. In your own words, provide a definition or description for each of the following (and explain how they differ for the pairs of items):</h4>
+<section id="a-scatterplot-vs-hexagon-plot" class="level5">
+<h5 class="anchored" data-anchor-id="a-scatterplot-vs-hexagon-plot">(a) Scatterplot vs Hexagon Plot</h5>
+<p><strong>i) Scatterplot</strong><br>
+A scatterplot is a graph where individual data points are plotted on a two-dimensional plane, with one axis representing each variable. The position of each point corresponds to the values of the two variables. A trend line, such as a line of best fit, is often included to highlight the general relationship between the variables. Scatterplots are particularly useful for visualizing relationships, trends, and patterns between two variables.</p>
+<p><strong>ii) Hexagon Plot</strong><br>
+A hexagon plot, or hexbin plot, is similar to a scatterplot but uses hexagonal bins to aggregate and represent data density. The hexagons are colored to indicate the number of data points within each bin, with darker colors typically representing higher densities. Hexagon plots are more suitable for visualizing large datasets, as they reduce overlap and improve clarity by summarizing data into density patterns.</p>
+<p><strong>Key Difference</strong>:<br>
+Scatterplots display individual data points, making them effective for small to moderately sized datasets. Hexagon plots, on the other hand, aggregate data into bins, making them better for large datasets where scatterplots might become too cluttered to read. Additionally, scatterplots are more familiar to the general public, which may make them useful for communicating results to a broader audience.</p>
+</section>
+<section id="b-marginal-distribution-vs-conditional-distribution" class="level5">
+<h5 class="anchored" data-anchor-id="b-marginal-distribution-vs-conditional-distribution">(b) Marginal Distribution vs Conditional Distribution</h5>
+<p><strong>i) Marginal Distribution</strong><br>
+A marginal distribution represents the probability of a single event occurring, without considering any other events. For example, in blackjack, traditional strategy relies on the marginal distribution of cards in the deck. The probability of drawing a 2 is treated as 1/13, assuming a standard deck with evenly distributed cards.</p>
+<p><strong>ii) Conditional Distribution</strong><br>
+A conditional distribution represents the probability of an event occurring given that another event has already occurred. For instance, card counting in blackjack allows players to calculate the conditional distribution of cards. As 2s are drawn, the probability of drawing another 2 decreases, while the probability of drawing other cards increases. This approach adapts probabilities based on the changing composition of the deck and is more accurate than traditional strategy. However, card counting requires more memory and calculations, making it impractical for most players. The few players who are able to card count often use a simplified version of the strategy, where cards are categorized as high or low.</p>
+<p><strong>Key Difference</strong>:<br>
+Marginal distributions are simpler to calculate and assume fixed probabilities, while conditional distributions provide a more accurate representation by accounting for known information. However, marginal distributions are often preferred for their simplicity, whereas conditional distributions require greater effort but yield more precise results.</p>
+</section>
+<section id="c-probability-mass-function-vs-probability-density-function" class="level5">
+<h5 class="anchored" data-anchor-id="c-probability-mass-function-vs-probability-density-function">(c) Probability mass function vs Probability density function</h5>
+<p><strong>i) Probability Mass Function (PMF)</strong> A PMF is a function that describes the probability of a <strong>discrete</strong> random variable taking on specific values in a defined set (e.g., hair color, number of customers, shoe size). The PMF assigns a probability to each possible value of the random variable, with the sum of all probabilities equaling 1.</p>
+<p><strong>ii) Probability Density Function (PDF)</strong> A PDF is a function that describes the probability of a <strong>continuous</strong> random variable falling within a specific range of values (e.g.&nbsp;height, age, weight). Unlike a PMF, a PDF does not assign probabilities to individual values but rather to intervals or ranges of values. The area under the PDF curve within a given interval represents the probability of the random variable falling within that interval.</p>
+<p><strong>Key Difference</strong>: The key difference between PMFs and PDFs is the type of random variable they describe. PMFs are used for discrete random variables, while PDFs are used for continuous random variables.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="pmf-vs-pdf.png" class="img-fluid figure-img"></p>
+<figcaption>pmf_vs_pdf</figcaption>
+</figure>
+</div>
+<p>in the image above (a) represents a PDF and (b) represents a PMF. Sourced from <a href="https://www.wasyresearch.com/continuous-and-discrete-statistical-distributions-probability-density-mass-function-cumulative-distribution-function-and-the-central-limit-theorem/">Way Research</a></p>
+</section>
+<section id="d-statistical-independence" class="level5">
+<h5 class="anchored" data-anchor-id="d-statistical-independence">(d) Statistical independence</h5>
+<p>Statistically independent events have no effect on each other. For example, if a 6 has not been rolled for a while on a fair die, the likelihood of rolling a 6 in the future remains unchanged. False assumptions about correlations between statistically independent events are referred to as the gambler’s fallacy.</p>
+</section>
+<section id="e-simpsons-paradox" class="level5">
+<h5 class="anchored" data-anchor-id="e-simpsons-paradox">(e) Simpson’s paradox</h5>
+<p>The Simpsons paradox is finding a corelation that is reversed when the data is split into subgroups.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="simpsons.webp" class="img-fluid figure-img"></p>
+<figcaption>simpsons_paradox</figcaption>
+</figure>
+</div>
+<p>Image visualizing the paradox sourced from a <a href="https://epiren.medium.com/when-things-arent-what-they-seem-simpson-s-paradox-d3c3e5fdd6cf">Medium Article</a></p>
+</section>
+</section>
+<section id="in-your-own-words-provide-brief-responses-to-the-following" class="level4">
+<h4 class="anchored" data-anchor-id="in-your-own-words-provide-brief-responses-to-the-following">2. In your own words, provide brief responses to the following:</h4>
+<section id="a-what-problem-was-mapreduce-introduced-to-solve" class="level5">
+<h5 class="anchored" data-anchor-id="a-what-problem-was-mapreduce-introduced-to-solve">(a) What problem was MapReduce introduced to solve?</h5>
+<p>map reduce allows us to split up a large dataset among multiple mappers which are often different cores of a CPU. This allows us to process the data in parallel and then reduce the data back to a single output.</p>
+</section>
+<section id="b-what-are-the-differences-between-the-map-and-reduce-steps" class="level5">
+<h5 class="anchored" data-anchor-id="b-what-are-the-differences-between-the-map-and-reduce-steps">(b) What are the differences between the Map and Reduce steps?</h5>
+<p>The map step is where the data is split up into key-value pairs. Often the key will be the item and the value will be the frequency. The reduce step is where the data is combined back together often combining the pairs along the key to reduce the amount of data. Then reduction and processing of the mapped data is done in a final reduction step.</p>
+</section>
+<section id="c-what-is-skew-in-mapreduce" class="level5">
+<h5 class="anchored" data-anchor-id="c-what-is-skew-in-mapreduce">(c) What is skew in MapReduce?</h5>
+<p>Skew is when some maps take far longer than others to process their data. This can nullify the benefits of parallel processing as the data is not being processed in parallel when one map is stalling the process.</p>
+</section>
+</section>
+<section id="consider-the-two-dimensional-random-variable-x-y-with-probability-distribution-given-by" class="level4">
+<h4 class="anchored" data-anchor-id="consider-the-two-dimensional-random-variable-x-y-with-probability-distribution-given-by">3. Consider the two dimensional random variable (X, Y) with probability distribution given by:</h4>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">X/Y</th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">.20</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">.15</td>
+<td style="text-align: center;">.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;">.25</td>
+<td style="text-align: center;">.30</td>
+</tr>
+</tbody>
+</table>
+<section id="a-compute-the-marginal-distributions-of-x-and-y." class="level5">
+<h5 class="anchored" data-anchor-id="a-compute-the-marginal-distributions-of-x-and-y.">(a) Compute the marginal distributions of X and Y.</h5>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">X = x</th>
+<th style="text-align: center;">P(X = x)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.20</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0.55</td>
+</tr>
+</tbody>
+</table>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Y = y</th>
+<th style="text-align: center;">P(Y = y)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.40</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">.60</td>
+</tr>
+</tbody>
+</table>
+<p>To find the marginal distribution of a variable we sum the probabilities of all the values of the variable. So for X we smash all the rows into one column and for Y we smash all the columns into one row.</p>
+</section>
+<section id="b-compute-the-expected-values-and-variances-of-x-and-y." class="level5">
+<h5 class="anchored" data-anchor-id="b-compute-the-expected-values-and-variances-of-x-and-y.">(b) Compute the expected values and variances of X and Y.</h5>
+<p><span class="math display">\[E[x] = \sum_{i=1}^{n} x_i p(x_i) = 0*.2 + 1*.25 + 2*.55 = .25 + 1.1 = 1.35 \]</span> <span class="math display">\[E[y] = \sum_{i=1}^{n} y_i p(y_i) = 0*.4 + 1*.6 = .6\]</span></p>
+<p><span class="math display">\[Var[x] = E[x^2] - E[x]^2 = 0^2*.2 + 1^2*.25 + 2^2*.55 - 1.35^2 = .25 + 2.2 - 1.8225 = .6275\]</span> <span class="math display">\[Var[y] = E[y^2] - E[y]^2 = 0^2*.4 + 1^2*.6 - .6^2 = .6 - .36 = .24\]</span></p>
+</section>
+<section id="c-compute-the-covariance-of-x-and-y-using-the-joint-distribution." class="level5">
+<h5 class="anchored" data-anchor-id="c-compute-the-covariance-of-x-and-y-using-the-joint-distribution.">(c) Compute the covariance of X and Y using the joint distribution.</h5>
+<p><span class="math display">\[Cov[x,y] = E[xy] - E[x]E[y] = 1*1*.1 + 2*1*.3 - 1.35*.6 = .1+.6 - .81 = -.11\]</span></p>
+</section>
+<section id="d-what-is-the-distribution-of-x-conditioned-on-y1" class="level5">
+<h5 class="anchored" data-anchor-id="d-what-is-the-distribution-of-x-conditioned-on-y1">(d) What is the distribution of X conditioned on Y=1?</h5>
+<p>To find the distribution of X given Y=1 we divide the joint distribution of X when Y=1 by the marginal distribution of Y=1. | X | P(X=x|Y=1) | |:-:|:-:| | 0 | .2/.6 | | 1 | .1/.6 | | 2 | .3/.6 | or simplified | X | P(X=x|Y=1) | |:-:|:-:| | 0 | 1/3 | | 1 | 1/6 | | 2 | 1/2 |</p>
+</section>
+<section id="e-fill-in-the-values-a-f-below-so-that-the-new-distribution-has-the-same-marginals-as-x-and-y-but-the-resulting-variables-are-independent" class="level5">
+<h5 class="anchored" data-anchor-id="e-fill-in-the-values-a-f-below-so-that-the-new-distribution-has-the-same-marginals-as-x-and-y-but-the-resulting-variables-are-independent">(e) Fill in the values <em>a-f</em> below so that the new distribution has the same marginals as X and Y but the resulting variables are independent:</h5>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">X/Y</th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><em>a</em></td>
+<td style="text-align: center;"><em>d</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;"><em>b</em></td>
+<td style="text-align: center;"><em>e</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;"><em>c</em></td>
+<td style="text-align: center;"><em>f</em></td>
+</tr>
+</tbody>
+</table>
+<p>The formula for the new cell will be the product of the marginal distributions of X and Y.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">X/Y</th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;">.2*.4</td>
+<td style="text-align: center;">.2*.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">.25*.4</td>
+<td style="text-align: center;">.25*.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;">.55*.4</td>
+<td style="text-align: center;">.55*.6</td>
+</tr>
+</tbody>
+</table>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">X/Y</th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;">.08</td>
+<td style="text-align: center;">.12</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">.1</td>
+<td style="text-align: center;">.15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;">.22</td>
+<td style="text-align: center;">.33</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="load-in-the-los-angeles-air-quality-la_aq-dataset." class="level4">
+<h4 class="anchored" data-anchor-id="load-in-the-los-angeles-air-quality-la_aq-dataset.">4. Load in the Los Angeles Air Quality (LA_AQ) dataset.</h4>
+<section id="a-construct-all-of-the-pairwise-scatterplots-for-the-variables-of-the-dataset." class="level5">
+<h5 class="anchored" data-anchor-id="a-construct-all-of-the-pairwise-scatterplots-for-the-variables-of-the-dataset.">(a) Construct all of the pairwise scatterplots for the variables of the dataset.</h5>
+<div id="cell-5" class="cell" data-execution_count="42">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the Los Angeles Air Quality dataset</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>la_aq_df <span class="op">=</span> pd.read_csv(<span class="st">'LA_AQ.csv'</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>sns.pairplot(la_aq_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/figure-html/cell-2-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="b-compute-sample-means-covariances-and-correlations-of-these-variables." class="level5">
+<h5 class="anchored" data-anchor-id="b-compute-sample-means-covariances-and-correlations-of-these-variables.">(b) Compute sample means, covariances, and correlations of these variables.</h5>
+<div id="cell-7" class="cell" data-execution_count="43">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>la_aq_df <span class="op">=</span> la_aq_df.dropna()</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>means <span class="op">=</span> la_aq_df.mean()</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> la_aq_df.cov()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>corr <span class="op">=</span> la_aq_df.corr()</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Means:</span><span class="ch">\n</span><span class="st">"</span>, means.to_string())</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Covariance Matrix:</span><span class="ch">\n</span><span class="st">"</span>, cov.to_string())</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Correlation Matrix:</span><span class="ch">\n</span><span class="st">"</span>, corr.to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Means:
+ Wind                7.500000
+Solar.radiation    73.857143
+CO                  4.547619
+NO                  2.190476
+NO2                10.047619
+O3                  9.404762
+HC                  3.095238
+
+Covariance Matrix:
+                      Wind  Solar.radiation        CO        NO        NO2         O3        HC
+Wind             2.500000        -2.780488 -0.378049 -0.463415  -0.585366  -2.231707  0.170732
+Solar.radiation -2.780488       300.515679  3.909408 -1.386760   6.763066  30.790941  0.623693
+CO              -0.378049         3.909408  1.522067  0.673635   2.314750   2.821719  0.141696
+NO              -0.463415        -1.386760  0.673635  1.182346   1.088269  -0.810685  0.176539
+NO2             -0.585366         6.763066  2.314750  1.088269  11.363531   3.126597  1.044135
+O3              -2.231707        30.790941  2.821719 -0.810685   3.126597  30.978513  0.594657
+HC               0.170732         0.623693  0.141696  0.176539   1.044135   0.594657  0.478513
+
+Correlation Matrix:
+                      Wind  Solar.radiation        CO        NO       NO2        O3        HC
+Wind             1.000000        -0.101442 -0.193803 -0.269543 -0.109825 -0.253593  0.156098
+Solar.radiation -0.101442         1.000000  0.182793 -0.073569  0.115732  0.319124  0.052010
+CO              -0.193803         0.182793  1.000000  0.502152  0.556584  0.410929  0.166032
+NO              -0.269543        -0.073569  0.502152  1.000000  0.296898 -0.133952  0.234704
+NO2             -0.109825         0.115732  0.556584  0.296898  1.000000  0.166642  0.447768
+O3              -0.253593         0.319124  0.410929 -0.133952  0.166642  1.000000  0.154451
+HC               0.156098         0.052010  0.166032  0.234704  0.447768  0.154451  1.000000</code></pre>
+</div>
+</div>
+</section>
+<section id="c-create-heatmaps-for-the-covariances-and-correlations-from-part-b-separately.-which-of-these-two-heatmaps-is-more-informativeuseful-why-what-do-you-observe-about-these-visualiations" class="level5">
+<h5 class="anchored" data-anchor-id="c-create-heatmaps-for-the-covariances-and-correlations-from-part-b-separately.-which-of-these-two-heatmaps-is-more-informativeuseful-why-what-do-you-observe-about-these-visualiations">(c) Create heatmaps for the covariances and correlations from part (b) separately. Which of these two heatmaps is more informative/useful? Why? What do you observe about these visualiations?</h5>
+<div id="cell-9" class="cell" data-execution_count="44">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib <span class="im">as</span> mpl</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_heatmap(heatmap, matrix, title):</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    cax <span class="op">=</span> heatmap.matshow(matrix, cmap<span class="op">=</span><span class="st">'bwr'</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    heatmap.set_title(title, pad<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    heatmap.set_xticks(<span class="bu">range</span>(<span class="bu">len</span>(matrix.columns)))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    heatmap.set_xticklabels(matrix.columns, rotation<span class="op">=</span><span class="dv">90</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    heatmap.set_yticks(<span class="bu">range</span>(<span class="bu">len</span>(matrix.columns)))</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    heatmap.set_yticklabels(matrix.columns)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    plt.colorbar(cax, ax<span class="op">=</span>heatmap)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">#label cells with number </span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(matrix.columns)):</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(matrix.columns)):</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            heatmap.text(j, i, <span class="bu">round</span>(matrix.iloc[i, j], <span class="dv">2</span>), ha<span class="op">=</span><span class="st">'center'</span>, va<span class="op">=</span><span class="st">'center'</span>, color<span class="op">=</span><span class="st">'black'</span>, fontsize<span class="op">=</span><span class="dv">10</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>fig, heatmaps <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">7</span>))</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>plot_heatmap(heatmaps[<span class="dv">0</span>], cov, <span class="st">'Covariance heatmap'</span>)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>plot_heatmap(heatmaps[<span class="dv">1</span>], corr, <span class="st">'Correlation heatmap'</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>la_aq_df.var()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="44">
+<pre><code>Wind                 2.500000
+Solar.radiation    300.515679
+CO                   1.522067
+NO                   1.182346
+NO2                 11.363531
+O3                  30.978513
+HC                   0.478513
+dtype: float64</code></pre>
+</div>
+</div>
+<p>The correlation matrix is more useful as it is more normalized making it so cells have more variation in color and thus the graph more readable. The <span class="math inline">\(solar.radiation^2\)</span> cell is far larger than the rest of the cells in the covariance matrix, making the graph not much easier to read than a table of the data. Removing the <span class="math inline">\(x^2\)</span> terms from the covariance matrix would make it more readable.</p>
+<div id="cell-11" class="cell" data-execution_count="45">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> cov.copy()</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(cov.columns)):</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    cov.iloc[i, i] <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>fig, heatmap <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">7</span>))</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>plot_heatmap(heatmap, cov, <span class="st">'Covariance heatmap without diagonal'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="DATA319_2024Fall_PS1_Team2_Byrnes_Crompton_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="d-report-any-interesting-findings-from-your-exploratory-numerical-and-visual-analyses." class="level5">
+<h5 class="anchored" data-anchor-id="d-report-any-interesting-findings-from-your-exploratory-numerical-and-visual-analyses.">(d) Report any interesting findings from your exploratory numerical and visual analyses.</h5>
+<p><strong>Covariance heatmap</strong></p>
+<ul>
+<li><p>Solar radiation has a very high covariance with itself as it has a high variance.</p></li>
+<li><p>the only other particularly strong covariance is between solar radiation and O3. this my be influenced by the high variance of solar radiation.</p></li>
+<li><p>There is some covariance between NO2 and solar radiation. This may also be influenced by the high variance of solar radiation.</p></li>
+</ul>
+<p><strong>Correlation heatmap</strong></p>
+<ul>
+<li><p>Wind has a weak negative correlation with nearly all other variables.</p></li>
+<li><p>NO2 and NO are highly correlated with CO but do not have a strong effect on each other.</p></li>
+</ul>
+</section>
+</section>
+<section id="design-a-mapreduce-algorithm-to-take-a-very-large-file-of-integers-as-input-and-produce-as-output-the-average-of-all-the-integers.-you-do-not-have-to-write-any-code-or-implement-your-algorithm-just-describe-the-method-you-would-use-in-detail." class="level4">
+<h4 class="anchored" data-anchor-id="design-a-mapreduce-algorithm-to-take-a-very-large-file-of-integers-as-input-and-produce-as-output-the-average-of-all-the-integers.-you-do-not-have-to-write-any-code-or-implement-your-algorithm-just-describe-the-method-you-would-use-in-detail.">5. Design a MapReduce algorithm to take a very large file of integers as input and produce as output the average of all the integers. You do not have to write any code or implement your algorithm, just describe the method you would use in detail.</h4>
+<section id="assume-that-the-file-of-integers-is-stored-in-a-.csv-file.-suppose-that-this-large-so-large-13-whole-numbers-file-of-integers-looks-like-this" class="level5">
+<h5 class="anchored" data-anchor-id="assume-that-the-file-of-integers-is-stored-in-a-.csv-file.-suppose-that-this-large-so-large-13-whole-numbers-file-of-integers-looks-like-this">Assume that the file of integers is stored in a .csv file. Suppose that this large (so large, 13 whole numbers! 😀) file of integers looks like this:</h5>
+<blockquote class="blockquote">
+<p><code>9 10 25 9 36 10 42</code> <br> <code>10 9 45 36 10 9</code> ##### That is the file consists of multiple lines (chunks), and each chunk has a big sequence of integers. You may want to assign each chunk to a separate Mapper.</p>
+</blockquote>
+<ol type="1">
+<li>Each mapper would be assigned a line of the file. It would then return a key-value pair of (number, 1) for each number in the line.</li>
+</ol>
+<p>mapper one: makes <code>9 10 25 9 36 10 42</code> into (9, 1), (10, 1), (25, 1), (9, 1), (36, 1), (10, 1), (42, 1)</p>
+<p>mapper two: makes <code>10 9 45 36 10 9</code> into (10, 1), (9, 1), (45, 1), (36, 1), (10, 1), (9, 1)</p>
+<ol start="2" type="1">
+<li>The reducer would then group by the number key and sum the values. It would then return a key-value pair of (number, sum) for each number. This would lead to each row having keys for each unique number and a value of the number of times it appeared in the file.</li>
+</ol>
+<p>mapper one is reduced to: (9, 2), (10, 2), (25, 1), (36, 1), (42, 1)</p>
+<p>mapper two is reduced to: (10, 2), (9, 2), (45, 1), (36, 1)</p>
+<ol start="3" type="1">
+<li>The reducer now finds the total value of the row and the number of items in the row. It then returns a key-value pair of (total, number of items) for each row.</li>
+</ol>
+<p>mapper one is reduced to: (141, 7)</p>
+<p>mapper two is reduced to: (119, 6)</p>
+<ol start="4" type="1">
+<li>The final reduction is to sum the totals and the number of items.</li>
+</ol>
+<p>(141, 7) + (119, 6) = (260, 13)</p>
+<ol start="5" type="1">
+<li>The final output is the total divided by the number of items.</li>
+</ol>
+<p>260 / 13 = 20</p>
+</section>
+</section>
+<section id="make-a-copy-of-colab-1-here-httpscolab.research.google.comdrive1s8fagr15e5xk8v8zix3qp8p7chuxy82xuspsharing-and-determine-which-letter-is-at-the-beginning-of-the-most-words-in-the-provided-dataset." class="level4">
+<h4 class="anchored" data-anchor-id="make-a-copy-of-colab-1-here-httpscolab.research.google.comdrive1s8fagr15e5xk8v8zix3qp8p7chuxy82xuspsharing-and-determine-which-letter-is-at-the-beginning-of-the-most-words-in-the-provided-dataset.">6. Make a copy of CoLab 1 here: https://colab.research.google.com/drive/1S8fagR15E5XK8v8ZIx3QP8p7CHuxy82X?usp=sharing and determine which letter is at the beginning of the most words in the provided dataset.</h4>
+<section id="the-letter-that-appears-at-the-beginning-of-the-most-words-in-the-dataset-is-type_your_answer-appears-type_your_answer-many-times" class="level5">
+<h5 class="anchored" data-anchor-id="the-letter-that-appears-at-the-beginning-of-the-most-words-in-the-dataset-is-type_your_answer-appears-type_your_answer-many-times">The letter that appears at the beginning of the most words in the dataset is “<em>TYPE_YOUR_ANSWER</em>” (appears <em>TYPE_YOUR_ANSWER</em> many times)</h5>
+</section>
+<section id="please-save-your-colab-code-as-a-jupyter-notebook-.ipynb-and-as-a-.html-file-and-submit-them-separately-on-canvas." class="level5">
+<h5 class="anchored" data-anchor-id="please-save-your-colab-code-as-a-jupyter-notebook-.ipynb-and-as-a-.html-file-and-submit-them-separately-on-canvas."><em>Please save your CoLab code as a Jupyter notebook (.ipynb) and as a .html file and submit them separately on Canvas.</em></h5>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -152,7 +152,7 @@ Austin Bryan, James Byrnes, Cal Crompton, Rattan Singh
 <h4 class="anchored" data-anchor-id="suppose-there-are-100-items-numbered-1-to-100-and-also-100-baskets-also-numbered-1-to-100.-item-i-is-in-basket-b-if-and-only-if-b-divides-i-with-no-remainder.-thus-basket-1-will-have-all-100-items-basket-2-will-have-all-fifty-of-the-even-numbered-items-and-so-on.-basket-12-consists-of-items-12-24-36-48-60-72-84-96-since-12-is-a-factor-of-all-these-numbers.-answer-the-following-questions">4. Suppose there are 100 items, numbered 1 to 100, and also 100 baskets, also numbered 1 to 100. Item <em>i</em> is in basket <em>b</em> if and only if <em>b</em> divides <em>i</em> with no remainder. Thus, basket 1 will have all 100 items, basket 2 will have all fifty of the even-numbered items, and so on. Basket 12 consists of items <span class="math inline">\(\{12, 24, 36, 48, 60, 72, 84, 96\}\)</span>, since 12 is a factor of all these numbers. Answer the following questions:</h4>
 <section id="a-if-the-support-threshold-is-5-which-items-are-frequent" class="level5">
 <h5 class="anchored" data-anchor-id="a-if-the-support-threshold-is-5-which-items-are-frequent">(a) If the support threshold is 5, which items are frequent?</h5>
-<div id="cell-5" class="cell" data-execution_count="31">
+<div id="cell-5" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># make a 2d list of 100 baskets</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>baskets <span class="op">=</span> []</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> basket <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">101</span>):</span>
@@ -207,10 +207,128 @@ Austin Bryan, James Byrnes, Cal Crompton, Rattan Singh
 <li><p><span class="math inline">\(\{24, 60\}\rightarrow8\)</span></p></li>
 <li><p><span class="math inline">\(\{2, 3, 4\}\rightarrow5\)</span></p></li>
 </ol>
+<p>We are solving for <span class="math inline">\(P(A|B) = \frac{P(A \cup B)}{P(B)}\)</span>. Where A is containing the items on the left side of the arrow and B is containing the item on the right side of the arrow.</p>
+<div id="cell-7" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>contains_24_60 <span class="op">=</span> []</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>contains_24_60_8 <span class="op">=</span> []</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>contains_2_3_4 <span class="op">=</span> []</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>contains_2_3_4_5 <span class="op">=</span> []</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> basket <span class="kw">in</span> baskets:</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="dv">24</span> <span class="kw">in</span> basket <span class="kw">and</span> <span class="dv">60</span> <span class="kw">in</span> basket:</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        contains_24_60.append(basket)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="dv">8</span> <span class="kw">in</span> basket:</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            contains_24_60_8.append(basket)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="dv">2</span> <span class="kw">in</span> basket <span class="kw">and</span> <span class="dv">3</span> <span class="kw">in</span> basket <span class="kw">and</span> <span class="dv">4</span> <span class="kw">in</span> basket:</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        contains_2_3_4.append(basket)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="dv">5</span> <span class="kw">in</span> basket:</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>            contains_2_3_4_5.append(basket)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Baskets that contain 24 and 60: "</span>, [basket[<span class="dv">0</span>] <span class="cf">for</span> basket <span class="kw">in</span> contains_24_60])</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Baskets that contain 24, 60, and 8: "</span>, [basket[<span class="dv">0</span>] <span class="cf">for</span> basket <span class="kw">in</span> contains_24_60_8])</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Confidence that 8 is in a basket that contains 24 and 60: "</span>, <span class="bu">len</span>(contains_24_60_8)<span class="op">/</span><span class="bu">len</span>(contains_24_60))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Baskets that contain 2, 3, and 4: "</span>, [basket[<span class="dv">0</span>] <span class="cf">for</span> basket <span class="kw">in</span> contains_2_3_4])</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Baskets that contain 2, 3, 4, and 5: "</span>, [basket[<span class="dv">0</span>] <span class="cf">for</span> basket <span class="kw">in</span> contains_2_3_4_5])</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Confidence that 5 is in a basket that contains 2, 3, and 4: "</span>, <span class="bu">len</span>(contains_2_3_4_5)<span class="op">/</span><span class="bu">len</span>(contains_2_3_4))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Baskets that contain 24 and 60:  [1, 2, 3, 4, 6, 12]
+Baskets that contain 24, 60, and 8:  [1, 2, 4]
+Confidence that 8 is in a basket that contains 24 and 60:  0.5
+Baskets that contain 2, 3, and 4:  [1]
+Baskets that contain 2, 3, 4, and 5:  [1]
+Confidence that 5 is in a basket that contains 2, 3, and 4:  1.0</code></pre>
+</div>
+</div>
 </section>
 <section id="c-apply-the-a-priori-algorithm-with-support-threshold-5-to-this-data." class="level5">
 <h5 class="anchored" data-anchor-id="c-apply-the-a-priori-algorithm-with-support-threshold-5-to-this-data.">(c) Apply the A-Priori Algorithm with support threshold 5 to this data.</h5>
 <p><em>Some comments for this question:</em> - <em>I uploaded the solution for a question that is similar to (a) on the PS2 assignment page on Canvas, you might find this solution (Python code) useful. Feel free to modify the code and use it to find the answers for these questions.</em> - <em>For (c) please find the solution up to frequent quintuplets (5-tuples) using Python. The computational powers of my laptop does not allow me to use Python code to find frequent sets of a higher order, so feel free to find them analytically (or modifying your Python code). Hint: there are 29 frequent 6-tuples, 8 frequent 7-tuples, and one frequent 8-tuple.</em></p>
+<div id="cell-9" class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>min_support <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> AprioriOneFreq(baskets, min_support):</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    item_frequency <span class="op">=</span> {}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> basket <span class="kw">in</span> baskets:</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> item <span class="kw">in</span> basket:</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>            item_frequency[item] <span class="op">=</span> item_frequency.get(item, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {item: count <span class="cf">for</span> item, count <span class="kw">in</span> item_frequency.items() <span class="cf">if</span> count <span class="op">&gt;=</span> min_support}</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>one_freq <span class="op">=</span> AprioriOneFreq(baskets, min_support)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Frequent 1-itemsets:"</span>, <span class="bu">list</span>(one_freq.keys()))</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Number of frequent 1-itemsets:"</span>, <span class="bu">len</span>(one_freq))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> AprioriTwoFreq(baskets, one_freq, min_support):</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    pair_frequency <span class="op">=</span> {}</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    one_freq_set <span class="op">=</span> <span class="bu">set</span>(one_freq.keys())</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> basket <span class="kw">in</span> baskets:</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(basket)):</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i <span class="op">+</span> <span class="dv">1</span>, <span class="bu">len</span>(basket)):</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> basket[i] <span class="kw">in</span> one_freq_set <span class="kw">and</span> basket[j] <span class="kw">in</span> one_freq_set:</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>                    pair <span class="op">=</span> <span class="bu">tuple</span>(<span class="bu">sorted</span>((basket[i], basket[j])))</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>                    pair_frequency[pair] <span class="op">=</span> pair_frequency.get(pair, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {pair: count <span class="cf">for</span> pair, count <span class="kw">in</span> pair_frequency.items() <span class="cf">if</span> count <span class="op">&gt;=</span> min_support}</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>two_freq <span class="op">=</span> AprioriTwoFreq(baskets, one_freq, min_support)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Frequent 2-itemsets:"</span>, <span class="bu">list</span>(two_freq.keys()))</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Number of frequent 2-itemsets:"</span>, <span class="bu">len</span>(two_freq))</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> AprioriNFreq(baskets, prev_freq, min_support):</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> prev_freq:</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {}</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    prev_size <span class="op">=</span> <span class="bu">len</span>(<span class="bu">next</span>(<span class="bu">iter</span>(prev_freq)))  <span class="co"># Length of previous frequent itemsets</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    prev_itemsets <span class="op">=</span> <span class="bu">set</span>(prev_freq.keys())  <span class="co"># Convert previous itemsets for fast lookup</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    n_freq <span class="op">=</span> {}</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> basket <span class="kw">in</span> baskets:</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>        basket <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">set</span>(basket))</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>        basket_size <span class="op">=</span> <span class="bu">len</span>(basket)</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Generate candidate (N+1)-itemsets from the previous level's frequent itemsets</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>        <span class="kw">def</span> generate_combinations(current_tuple, index):</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="bu">len</span>(current_tuple) <span class="op">==</span> prev_size <span class="op">+</span> <span class="dv">1</span>:</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Check if all subsets of size (N) exist in prev_freq</span></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>                valid <span class="op">=</span> <span class="bu">all</span>(</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>                    <span class="bu">tuple</span>(<span class="bu">sorted</span>(current_tuple[:m] <span class="op">+</span> current_tuple[m<span class="op">+</span><span class="dv">1</span>:])) <span class="kw">in</span> prev_itemsets</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">for</span> m <span class="kw">in</span> <span class="bu">range</span>(prev_size)</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>                )</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> valid:</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>                    n_freq[current_tuple] <span class="op">=</span> n_freq.get(current_tuple, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>            </span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(index, basket_size):</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>                generate_combinations(current_tuple <span class="op">+</span> (basket[i],), i <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>        generate_combinations((), <span class="dv">0</span>)</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Filter itemsets based on min_support</span></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>    filtered_freq <span class="op">=</span> {itemset: count <span class="cf">for</span> itemset, count <span class="kw">in</span> n_freq.items() <span class="cf">if</span> count <span class="op">&gt;=</span> min_support}</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Generated </span><span class="sc">{</span><span class="bu">len</span>(n_freq)<span class="sc">}</span><span class="ss"> candidates at level </span><span class="sc">{</span>prev_size <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">, </span><span class="sc">{</span><span class="bu">len</span>(filtered_freq)<span class="sc">}</span><span class="ss"> survived filtering."</span>)</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> filtered_freq</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate higher-order frequent itemsets</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> two_freq  <span class="co"># Start with 2-itemsets</span></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>, <span class="dv">6</span>):</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>    freq <span class="op">=</span> AprioriNFreq(baskets, freq, min_support)</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> freq:</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Stopping at </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">-itemsets because no frequent sets remain."</span>)</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span>  <span class="co"># Stop if no frequent itemsets are found</span></span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Frequent </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">-itemsets:"</span>, <span class="bu">list</span>(freq.keys()))</span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Number of frequent </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">-itemsets:"</span>, <span class="bu">len</span>(freq))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Frequent 1-itemsets: [12, 16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 44, 45, 48, 50, 52, 54, 56, 60, 63, 64, 66, 68, 70, 72, 75, 76, 78, 80, 81, 84, 88, 90, 92, 96, 98, 99, 100]
+Number of frequent 1-itemsets: 38
+Frequent 2-itemsets: [(12, 24), (12, 36), (12, 48), (12, 60), (12, 72), (12, 84), (12, 96), (16, 32), (16, 48), (16, 64), (16, 80), (16, 96), (18, 36), (18, 54), (18, 72), (18, 90), (20, 40), (20, 60), (20, 80), (20, 100), (24, 36), (24, 48), (24, 60), (24, 72), (24, 84), (24, 96), (28, 56), (28, 84), (30, 60), (30, 90), (32, 48), (32, 64), (32, 80), (32, 96), (36, 48), (36, 54), (36, 60), (36, 72), (36, 84), (36, 90), (36, 96), (40, 60), (40, 80), (40, 100), (42, 84), (44, 88), (45, 90), (48, 60), (48, 64), (48, 72), (48, 80), (48, 84), (48, 96), (50, 100), (54, 72), (54, 90), (56, 84), (60, 72), (60, 80), (60, 84), (60, 90), (60, 96), (60, 100), (64, 80), (64, 96), (72, 84), (72, 90), (72, 96), (80, 96), (80, 100), (84, 96)]
+Number of frequent 2-itemsets: 71
+Generated 202 candidates at level 3, 98 survived filtering.
+Frequent 3-itemsets: [(12, 24, 36), (12, 24, 48), (12, 24, 60), (12, 24, 72), (12, 24, 84), (12, 24, 96), (12, 36, 48), (12, 36, 60), (12, 36, 72), (12, 36, 84), (12, 36, 96), (12, 48, 60), (12, 48, 72), (12, 48, 84), (12, 48, 96), (12, 60, 72), (12, 60, 84), (12, 60, 96), (12, 72, 84), (12, 72, 96), (12, 84, 96), (16, 32, 48), (16, 32, 64), (16, 32, 80), (16, 32, 96), (16, 48, 64), (16, 48, 80), (16, 48, 96), (16, 64, 80), (16, 64, 96), (16, 80, 96), (18, 36, 54), (18, 36, 72), (18, 36, 90), (18, 54, 72), (18, 54, 90), (18, 72, 90), (20, 40, 60), (20, 40, 80), (20, 40, 100), (20, 60, 80), (20, 60, 100), (20, 80, 100), (24, 36, 48), (24, 36, 60), (24, 36, 72), (24, 36, 84), (24, 36, 96), (24, 48, 60), (24, 48, 72), (24, 48, 84), (24, 48, 96), (24, 60, 72), (24, 60, 84), (24, 60, 96), (24, 72, 84), (24, 72, 96), (24, 84, 96), (28, 56, 84), (30, 60, 90), (32, 48, 64), (32, 48, 80), (32, 48, 96), (32, 64, 80), (32, 64, 96), (32, 80, 96), (36, 48, 60), (36, 48, 72), (36, 48, 84), (36, 48, 96), (36, 54, 72), (36, 54, 90), (36, 60, 72), (36, 60, 84), (36, 60, 96), (36, 72, 84), (36, 72, 90), (36, 72, 96), (36, 84, 96), (40, 60, 80), (40, 60, 100), (40, 80, 100), (48, 60, 72), (48, 60, 84), (48, 60, 96), (48, 64, 80), (48, 64, 96), (48, 72, 84), (48, 72, 96), (48, 80, 96), (48, 84, 96), (54, 72, 90), (60, 72, 84), (60, 72, 96), (60, 80, 100), (60, 84, 96), (64, 80, 96), (72, 84, 96)]
+Number of frequent 3-itemsets: 98
+Generated 0 candidates at level 4, 0 survived filtering.
+Stopping at 4-itemsets because no frequent sets remain.</code></pre>
+</div>
+</div>
 </section>
 </section>
 <section id="imagine-we-have-summarized-a-collection-of-documents-and-words-with-the-following-table" class="level4">

@@ -243,7 +243,7 @@ Confidence that 5 is in a basket that contains 2, 3, and 4:  1.0</code></pre>
 <section id="c-apply-the-a-priori-algorithm-with-support-threshold-5-to-this-data." class="level5">
 <h5 class="anchored" data-anchor-id="c-apply-the-a-priori-algorithm-with-support-threshold-5-to-this-data.">(c) Apply the A-Priori Algorithm with support threshold 5 to this data.</h5>
 <p><em>Some comments for this question:</em> - <em>I uploaded the solution for a question that is similar to (a) on the PS2 assignment page on Canvas, you might find this solution (Python code) useful. Feel free to modify the code and use it to find the answers for these questions.</em> - <em>For (c) please find the solution up to frequent quintuplets (5-tuples) using Python. The computational powers of my laptop does not allow me to use Python code to find frequent sets of a higher order, so feel free to find them analytically (or modifying your Python code). Hint: there are 29 frequent 6-tuples, 8 frequent 7-tuples, and one frequent 8-tuple.</em></p>
-<div id="cell-9" class="cell">
+<div id="cell-9" class="cell" data-execution_count="25">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>min_support <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> AprioriOneFreq(baskets, min_support):</span>
@@ -310,7 +310,7 @@ Confidence that 5 is in a basket that contains 2, 3, and 4:  1.0</code></pre>
 <span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate higher-order frequent itemsets</span></span>
 <span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> two_freq  <span class="co"># Start with 2-itemsets</span></span>
-<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>, <span class="dv">6</span>):</span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">7</span>):</span>
 <span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>    freq <span class="op">=</span> AprioriNFreq(baskets, freq, min_support)</span>
 <span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> freq:</span>
 <span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Stopping at </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">-itemsets because no frequent sets remain."</span>)</span>
@@ -321,12 +321,10 @@ Confidence that 5 is in a basket that contains 2, 3, and 4:  1.0</code></pre>
 <pre><code>Frequent 1-itemsets: [12, 16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 44, 45, 48, 50, 52, 54, 56, 60, 63, 64, 66, 68, 70, 72, 75, 76, 78, 80, 81, 84, 88, 90, 92, 96, 98, 99, 100]
 Number of frequent 1-itemsets: 38
 Frequent 2-itemsets: [(12, 24), (12, 36), (12, 48), (12, 60), (12, 72), (12, 84), (12, 96), (16, 32), (16, 48), (16, 64), (16, 80), (16, 96), (18, 36), (18, 54), (18, 72), (18, 90), (20, 40), (20, 60), (20, 80), (20, 100), (24, 36), (24, 48), (24, 60), (24, 72), (24, 84), (24, 96), (28, 56), (28, 84), (30, 60), (30, 90), (32, 48), (32, 64), (32, 80), (32, 96), (36, 48), (36, 54), (36, 60), (36, 72), (36, 84), (36, 90), (36, 96), (40, 60), (40, 80), (40, 100), (42, 84), (44, 88), (45, 90), (48, 60), (48, 64), (48, 72), (48, 80), (48, 84), (48, 96), (50, 100), (54, 72), (54, 90), (56, 84), (60, 72), (60, 80), (60, 84), (60, 90), (60, 96), (60, 100), (64, 80), (64, 96), (72, 84), (72, 90), (72, 96), (80, 96), (80, 100), (84, 96)]
-Number of frequent 2-itemsets: 71
-Generated 202 candidates at level 3, 98 survived filtering.
-Frequent 3-itemsets: [(12, 24, 36), (12, 24, 48), (12, 24, 60), (12, 24, 72), (12, 24, 84), (12, 24, 96), (12, 36, 48), (12, 36, 60), (12, 36, 72), (12, 36, 84), (12, 36, 96), (12, 48, 60), (12, 48, 72), (12, 48, 84), (12, 48, 96), (12, 60, 72), (12, 60, 84), (12, 60, 96), (12, 72, 84), (12, 72, 96), (12, 84, 96), (16, 32, 48), (16, 32, 64), (16, 32, 80), (16, 32, 96), (16, 48, 64), (16, 48, 80), (16, 48, 96), (16, 64, 80), (16, 64, 96), (16, 80, 96), (18, 36, 54), (18, 36, 72), (18, 36, 90), (18, 54, 72), (18, 54, 90), (18, 72, 90), (20, 40, 60), (20, 40, 80), (20, 40, 100), (20, 60, 80), (20, 60, 100), (20, 80, 100), (24, 36, 48), (24, 36, 60), (24, 36, 72), (24, 36, 84), (24, 36, 96), (24, 48, 60), (24, 48, 72), (24, 48, 84), (24, 48, 96), (24, 60, 72), (24, 60, 84), (24, 60, 96), (24, 72, 84), (24, 72, 96), (24, 84, 96), (28, 56, 84), (30, 60, 90), (32, 48, 64), (32, 48, 80), (32, 48, 96), (32, 64, 80), (32, 64, 96), (32, 80, 96), (36, 48, 60), (36, 48, 72), (36, 48, 84), (36, 48, 96), (36, 54, 72), (36, 54, 90), (36, 60, 72), (36, 60, 84), (36, 60, 96), (36, 72, 84), (36, 72, 90), (36, 72, 96), (36, 84, 96), (40, 60, 80), (40, 60, 100), (40, 80, 100), (48, 60, 72), (48, 60, 84), (48, 60, 96), (48, 64, 80), (48, 64, 96), (48, 72, 84), (48, 72, 96), (48, 80, 96), (48, 84, 96), (54, 72, 90), (60, 72, 84), (60, 72, 96), (60, 80, 100), (60, 84, 96), (64, 80, 96), (72, 84, 96)]
-Number of frequent 3-itemsets: 98
-Generated 0 candidates at level 4, 0 survived filtering.
-Stopping at 4-itemsets because no frequent sets remain.</code></pre>
+Number of frequent 2-itemsets: 71</code></pre>
+</div>
+<div class="cell-output cell-output-error">
+<pre><code>TypeError: object of type 'int' has no len()</code></pre>
 </div>
 </div>
 </section>

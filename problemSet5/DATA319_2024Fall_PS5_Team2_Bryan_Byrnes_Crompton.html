@@ -7485,16 +7485,16 @@ a.anchor-link {
 <h2> DATA 319: Model-based and Data-based Methods for Data Analytics. Spring 2025</h2>
 <h3> Problem Set 5 </h3>
 <h3> Group 2</h3>
-<h3> <i> Cal Crompton, Austin Bryan, James Byrnes, Rattan Singh </i> </h3>
+<h3> <i> Cal Crompton, Austin Bryan, James Byrnes </i> </h3>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
@@ -7509,6 +7509,220 @@ a.anchor-link {
 <span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">accuracy_score</span>
 <span class="kn">from</span> <span class="nn">sklearn.ensemble</span> <span class="kn">import</span> <span class="n">RandomForestClassifier</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.4 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11&gt;=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy&lt;2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "&lt;frozen runpy&gt;", line 198, in _run_module_as_main
+  File "&lt;frozen runpy&gt;", line 88, in _run_code
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\ipykernel_launcher.py", line 18, in &lt;module&gt;
+    app.launch_new_instance()
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\traitlets\config\application.py", line 1075, in launch_instance
+    app.start()
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\ipykernel\kernelapp.py", line 739, in start
+    self.io_loop.start()
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\tornado\platform\asyncio.py", line 205, in start
+    self.asyncio_loop.run_forever()
+  File "C:\Users\austi\anaconda3\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+  File "C:\Users\austi\anaconda3\Lib\asyncio\base_events.py", line 1987, in _run_once
+    handle._run()
+  File "C:\Users\austi\anaconda3\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\ipykernel\kernelbase.py", line 545, in dispatch_queue
+    await self.process_one()
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\ipykernel\kernelbase.py", line 534, in process_one
+    await dispatch(*args)
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\ipykernel\kernelbase.py", line 437, in dispatch_shell
+    await result
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\ipykernel\ipkernel.py", line 362, in execute_request
+    await super().execute_request(stream, ident, parent)
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\ipykernel\kernelbase.py", line 778, in execute_request
+    reply_content = await reply_content
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\ipykernel\ipkernel.py", line 449, in do_execute
+    res = shell.run_cell(
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\ipykernel\zmqshell.py", line 549, in run_cell
+    return super().run_cell(*args, **kwargs)
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\IPython\core\interactiveshell.py", line 3075, in run_cell
+    result = self._run_cell(
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\IPython\core\interactiveshell.py", line 3130, in _run_cell
+    result = runner(coro)
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\IPython\core\async_helpers.py", line 128, in _pseudo_sync_runner
+    coro.send(None)
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\IPython\core\interactiveshell.py", line 3334, in run_cell_async
+    has_raised = await self.run_ast_nodes(code_ast.body, cell_name,
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\IPython\core\interactiveshell.py", line 3517, in run_ast_nodes
+    if await self.run_code(code, result, async_=asy):
+  File "C:\Users\austi\AppData\Roaming\Python\Python312\site-packages\IPython\core\interactiveshell.py", line 3577, in run_code
+    exec(code_obj, self.user_global_ns, self.user_ns)
+  File "C:\Users\austi\AppData\Local\Temp\ipykernel_21160\684288225.py", line 1, in &lt;module&gt;
+    import pandas as pd
+  File "C:\Users\austi\anaconda3\Lib\site-packages\pandas\__init__.py", line 49, in &lt;module&gt;
+    from pandas.core.api import (
+  File "C:\Users\austi\anaconda3\Lib\site-packages\pandas\core\api.py", line 1, in &lt;module&gt;
+    from pandas._libs import (
+  File "C:\Users\austi\anaconda3\Lib\site-packages\pandas\_libs\__init__.py", line 17, in &lt;module&gt;
+    import pandas._libs.pandas_datetime  # noqa: F401 # isort: skip # type: ignore[reportUnusedImport]
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>
+<span class="ansi-red-intense-fg ansi-bold">---------------------------------------------------------------------------</span>
+<span class="ansi-red-intense-fg ansi-bold">ImportError</span>                               Traceback (most recent call last)
+File <span class="ansi-green-intense-fg ansi-bold">~\AppData\Roaming\Python\Python312\site-packages\numpy\core\_multiarray_umath.py:44</span>, in <span class="ansi-cyan-fg">__getattr__</span><span class="ansi-blue-intense-fg ansi-bold">(attr_name)</span>
+<span class="ansi-green-fg">     39</span>     <span style="color: rgb(95,135,135)"># Also print the message (with traceback).  This is because old versions</span>
+<span class="ansi-green-fg">     40</span>     <span style="color: rgb(95,135,135)"># of NumPy unfortunately set up the import to replace (and hide) the</span>
+<span class="ansi-green-fg">     41</span>     <span style="color: rgb(95,135,135)"># error.  The traceback shouldn't be needed, but e.g. pytest plugins</span>
+<span class="ansi-green-fg">     42</span>     <span style="color: rgb(95,135,135)"># seem to swallow it and we should be failing anyway...</span>
+<span class="ansi-green-fg">     43</span>     sys<span style="color: rgb(98,98,98)">.</span>stderr<span style="color: rgb(98,98,98)">.</span>write(msg <span style="color: rgb(98,98,98)">+</span> tb_msg)
+<span class="ansi-green-intense-fg ansi-bold">---&gt; 44</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">raise</span> <span class="ansi-bold" style="color: rgb(215,95,95)">ImportError</span>(msg)
+<span class="ansi-green-fg">     46</span> ret <span style="color: rgb(98,98,98)">=</span> <span style="color: rgb(0,135,0)">getattr</span>(_multiarray_umath, attr_name, <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>)
+<span class="ansi-green-fg">     47</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> ret <span class="ansi-bold" style="color: rgb(175,0,255)">is</span> <span class="ansi-bold" style="color: rgb(0,135,0)">None</span>:
+
+<span class="ansi-red-intense-fg ansi-bold">ImportError</span>: 
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.2.4 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11&gt;=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy&lt;2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>
+<span class="ansi-red-intense-fg ansi-bold">---------------------------------------------------------------------------</span>
+<span class="ansi-red-intense-fg ansi-bold">ImportError</span>                               Traceback (most recent call last)
+Cell <span class="ansi-green-intense-fg ansi-bold">In[5], line 1</span>
+<span class="ansi-green-intense-fg ansi-bold">----&gt; 1</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span> <span class="ansi-bold" style="color: rgb(0,135,0)">as</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pd</span>
+<span class="ansi-green-fg">      2</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> <span class="ansi-bold" style="color: rgb(0,0,255)">numpy</span> <span class="ansi-bold" style="color: rgb(0,135,0)">as</span> <span class="ansi-bold" style="color: rgb(0,0,255)">np</span>
+<span class="ansi-green-fg">      3</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> <span class="ansi-bold" style="color: rgb(0,0,255)">seaborn</span> <span class="ansi-bold" style="color: rgb(0,135,0)">as</span> <span class="ansi-bold" style="color: rgb(0,0,255)">sns</span>
+
+File <span class="ansi-green-intense-fg ansi-bold">~\anaconda3\Lib\site-packages\pandas\__init__.py:49</span>
+<span class="ansi-green-fg">     46</span> <span style="color: rgb(95,135,135)"># let init-time option registration happen</span>
+<span class="ansi-green-fg">     47</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">core</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">config_init</span>  <span style="color: rgb(95,135,135)"># pyright: ignore[reportUnusedImport] # noqa: F401</span>
+<span class="ansi-green-intense-fg ansi-bold">---&gt; 49</span> <span class="ansi-bold" style="color: rgb(0,135,0)">from</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">core</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">api</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> (
+<span class="ansi-green-fg">     50</span>     <span style="color: rgb(95,135,135)"># dtype</span>
+<span class="ansi-green-fg">     51</span>     ArrowDtype,
+<span class="ansi-green-fg">     52</span>     Int8Dtype,
+<span class="ansi-green-fg">     53</span>     Int16Dtype,
+<span class="ansi-green-fg">     54</span>     Int32Dtype,
+<span class="ansi-green-fg">     55</span>     Int64Dtype,
+<span class="ansi-green-fg">     56</span>     UInt8Dtype,
+<span class="ansi-green-fg">     57</span>     UInt16Dtype,
+<span class="ansi-green-fg">     58</span>     UInt32Dtype,
+<span class="ansi-green-fg">     59</span>     UInt64Dtype,
+<span class="ansi-green-fg">     60</span>     Float32Dtype,
+<span class="ansi-green-fg">     61</span>     Float64Dtype,
+<span class="ansi-green-fg">     62</span>     CategoricalDtype,
+<span class="ansi-green-fg">     63</span>     PeriodDtype,
+<span class="ansi-green-fg">     64</span>     IntervalDtype,
+<span class="ansi-green-fg">     65</span>     DatetimeTZDtype,
+<span class="ansi-green-fg">     66</span>     StringDtype,
+<span class="ansi-green-fg">     67</span>     BooleanDtype,
+<span class="ansi-green-fg">     68</span>     <span style="color: rgb(95,135,135)"># missing</span>
+<span class="ansi-green-fg">     69</span>     NA,
+<span class="ansi-green-fg">     70</span>     isna,
+<span class="ansi-green-fg">     71</span>     isnull,
+<span class="ansi-green-fg">     72</span>     notna,
+<span class="ansi-green-fg">     73</span>     notnull,
+<span class="ansi-green-fg">     74</span>     <span style="color: rgb(95,135,135)"># indexes</span>
+<span class="ansi-green-fg">     75</span>     Index,
+<span class="ansi-green-fg">     76</span>     CategoricalIndex,
+<span class="ansi-green-fg">     77</span>     RangeIndex,
+<span class="ansi-green-fg">     78</span>     MultiIndex,
+<span class="ansi-green-fg">     79</span>     IntervalIndex,
+<span class="ansi-green-fg">     80</span>     TimedeltaIndex,
+<span class="ansi-green-fg">     81</span>     DatetimeIndex,
+<span class="ansi-green-fg">     82</span>     PeriodIndex,
+<span class="ansi-green-fg">     83</span>     IndexSlice,
+<span class="ansi-green-fg">     84</span>     <span style="color: rgb(95,135,135)"># tseries</span>
+<span class="ansi-green-fg">     85</span>     NaT,
+<span class="ansi-green-fg">     86</span>     Period,
+<span class="ansi-green-fg">     87</span>     period_range,
+<span class="ansi-green-fg">     88</span>     Timedelta,
+<span class="ansi-green-fg">     89</span>     timedelta_range,
+<span class="ansi-green-fg">     90</span>     Timestamp,
+<span class="ansi-green-fg">     91</span>     date_range,
+<span class="ansi-green-fg">     92</span>     bdate_range,
+<span class="ansi-green-fg">     93</span>     Interval,
+<span class="ansi-green-fg">     94</span>     interval_range,
+<span class="ansi-green-fg">     95</span>     DateOffset,
+<span class="ansi-green-fg">     96</span>     <span style="color: rgb(95,135,135)"># conversion</span>
+<span class="ansi-green-fg">     97</span>     to_numeric,
+<span class="ansi-green-fg">     98</span>     to_datetime,
+<span class="ansi-green-fg">     99</span>     to_timedelta,
+<span class="ansi-green-fg">    100</span>     <span style="color: rgb(95,135,135)"># misc</span>
+<span class="ansi-green-fg">    101</span>     Flags,
+<span class="ansi-green-fg">    102</span>     Grouper,
+<span class="ansi-green-fg">    103</span>     factorize,
+<span class="ansi-green-fg">    104</span>     unique,
+<span class="ansi-green-fg">    105</span>     value_counts,
+<span class="ansi-green-fg">    106</span>     NamedAgg,
+<span class="ansi-green-fg">    107</span>     array,
+<span class="ansi-green-fg">    108</span>     Categorical,
+<span class="ansi-green-fg">    109</span>     set_eng_float_format,
+<span class="ansi-green-fg">    110</span>     Series,
+<span class="ansi-green-fg">    111</span>     DataFrame,
+<span class="ansi-green-fg">    112</span> )
+<span class="ansi-green-fg">    114</span> <span class="ansi-bold" style="color: rgb(0,135,0)">from</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">core</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">dtypes</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">dtypes</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> SparseDtype
+<span class="ansi-green-fg">    116</span> <span class="ansi-bold" style="color: rgb(0,135,0)">from</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">tseries</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">api</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> infer_freq
+
+File <span class="ansi-green-intense-fg ansi-bold">~\anaconda3\Lib\site-packages\pandas\core\api.py:1</span>
+<span class="ansi-green-intense-fg ansi-bold">----&gt; 1</span> <span class="ansi-bold" style="color: rgb(0,135,0)">from</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">_libs</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> (
+<span class="ansi-green-fg">      2</span>     NaT,
+<span class="ansi-green-fg">      3</span>     Period,
+<span class="ansi-green-fg">      4</span>     Timedelta,
+<span class="ansi-green-fg">      5</span>     Timestamp,
+<span class="ansi-green-fg">      6</span> )
+<span class="ansi-green-fg">      7</span> <span class="ansi-bold" style="color: rgb(0,135,0)">from</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">_libs</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">missing</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> NA
+<span class="ansi-green-fg">      9</span> <span class="ansi-bold" style="color: rgb(0,135,0)">from</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">core</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">dtypes</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">dtypes</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> (
+<span class="ansi-green-fg">     10</span>     ArrowDtype,
+<span class="ansi-green-fg">     11</span>     CategoricalDtype,
+<span class="ansi-green-intense-fg ansi-bold">   (...)</span>
+<span class="ansi-green-fg">     14</span>     PeriodDtype,
+<span class="ansi-green-fg">     15</span> )
+
+File <span class="ansi-green-intense-fg ansi-bold">~\anaconda3\Lib\site-packages\pandas\_libs\__init__.py:17</span>
+<span class="ansi-green-fg">     13</span> <span style="color: rgb(95,135,135)"># Below imports needs to happen first to ensure pandas top level</span>
+<span class="ansi-green-fg">     14</span> <span style="color: rgb(95,135,135)"># module gets monkeypatched with the pandas_datetime_CAPI</span>
+<span class="ansi-green-fg">     15</span> <span style="color: rgb(95,135,135)"># see pandas_datetime_exec in pd_datetime.c</span>
+<span class="ansi-green-fg">     16</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">_libs</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">pandas_parser</span>  <span style="color: rgb(95,135,135)"># isort: skip # type: ignore[reportUnusedImport]</span>
+<span class="ansi-green-intense-fg ansi-bold">---&gt; 17</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">_libs</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">pandas_datetime</span>  <span style="color: rgb(95,135,135)"># noqa: F401 # isort: skip # type: ignore[reportUnusedImport]</span>
+<span class="ansi-green-fg">     18</span> <span class="ansi-bold" style="color: rgb(0,135,0)">from</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">_libs</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">interval</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> Interval
+<span class="ansi-green-fg">     19</span> <span class="ansi-bold" style="color: rgb(0,135,0)">from</span> <span class="ansi-bold" style="color: rgb(0,0,255)">pandas</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">_libs</span><span class="ansi-bold" style="color: rgb(0,0,255)">.</span><span class="ansi-bold" style="color: rgb(0,0,255)">tslibs</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> (
+<span class="ansi-green-fg">     20</span>     NaT,
+<span class="ansi-green-fg">     21</span>     NaTType,
+<span class="ansi-green-intense-fg ansi-bold">   (...)</span>
+<span class="ansi-green-fg">     26</span>     iNaT,
+<span class="ansi-green-fg">     27</span> )
+
+<span class="ansi-red-intense-fg ansi-bold">ImportError</span>: numpy.core.multiarray failed to import</pre>
 </div>
 </div>
 </div>
@@ -7545,10 +7759,12 @@ $$\Sigma = \begin{bmatrix}1&amp;0.75\\0.75&amp;1\end{bmatrix}$$</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1">#Original covariance matrix</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="c1">#Original covariance matrix</span>
 <span class="n">Sigma</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">],</span>
                   <span class="p">[</span><span class="mf">0.75</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
 
@@ -7585,18 +7801,16 @@ $$\Sigma = \begin{bmatrix}1&amp;0.75\\0.75&amp;1\end{bmatrix}$$</p>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>
-<span class="ansi-red-intense-fg ansi-bold">---------------------------------------------------------------------------</span>
-<span class="ansi-red-intense-fg ansi-bold">NameError</span>                                 Traceback (most recent call last)
-Cell <span class="ansi-green-intense-fg ansi-bold">In[3], line 2</span>
-<span class="ansi-green-fg">      1</span> <span style="color: rgb(95,135,135)">#Original covariance matrix</span>
-<span class="ansi-green-intense-fg ansi-bold">----&gt; 2</span> Sigma <span style="color: rgb(98,98,98)">=</span> <span class="ansi-yellow-bg">np</span><span style="color: rgb(98,98,98)">.</span>array([[<span style="color: rgb(98,98,98)">1</span>, <span style="color: rgb(98,98,98)">0.75</span>],
-<span class="ansi-green-fg">      3</span>                   [<span style="color: rgb(98,98,98)">0.75</span>, <span style="color: rgb(98,98,98)">1</span>]])
-<span class="ansi-green-fg">      5</span> <span style="color: rgb(95,135,135)">#Compute eigenvalues and eigenvectors</span>
-<span class="ansi-green-fg">      6</span> eigenvalues, eigenvectors <span style="color: rgb(98,98,98)">=</span> np<span style="color: rgb(98,98,98)">.</span>linalg<span style="color: rgb(98,98,98)">.</span>eigh(Sigma)
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Eigenvalues: [1.75 0.25]
+Transformed Covariance Matrix:
+ [[ 1.75000000e+00 -1.15995468e-17]
+ [ 5.59278579e-18  2.50000000e-01]]
 
-<span class="ansi-red-intense-fg ansi-bold">NameError</span>: name 'np' is not defined</pre>
+Var(Y1): 1.75
+Var(Y2): 0.25
+Cov(Y1, Y2): -1.1599546769734415e-17
+</pre>
 </div>
 </div>
 </div>
